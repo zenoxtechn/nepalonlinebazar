@@ -1,0 +1,108 @@
+/*
+ * Dark mode. Most components use light Tailwind classes, so they are re-coloured here.
+ * A component with its own dark: class keeps that instead.
+ */
+html.dark {
+  color-scheme: dark;
+  --color: #f3f4f6;
+  --background-default: #171c26;
+}
+
+html.dark body {
+  background-color: #0f131a;
+  color: #d1d5db;
+}
+
+@layer utilities {
+  :where(.dark) .bg-white:where(:not([class*="dark:bg-"])) { background-color: #171c26; }
+  :where(.dark) .bg-\[\#fcfaf8\]:where(:not([class*="dark:bg-"])) { background-color: #171c26; }
+  :where(.dark) .bg-\[\#fffcfc\]:where(:not([class*="dark:bg-"])) { background-color: #171c26; }
+  :where(.dark) .bg-gray-50:where(:not([class*="dark:bg-"])) { background-color: #0f131a; }
+  :where(.dark) .bg-gray-100:where(:not([class*="dark:bg-"])) { background-color: #202734; }
+  :where(.dark) .bg-gray-200:where(:not([class*="dark:bg-"])) { background-color: #2a3342; }
+  :where(.dark) .bg-gray-300:where(:not([class*="dark:bg-"])) { background-color: #3a4456; }
+  :where(.dark) .bg-gray-800:where(:not([class*="dark:bg-"])) { background-color: #2a3342; }
+  :where(.dark) .bg-gray-900:where(:not([class*="dark:bg-"])) { background-color: #3a4456; }
+  :where(.dark) .text-gray-900:where(:not([class*="dark:text-"])) { color: #f3f4f6; }
+  :where(.dark) .text-gray-800:where(:not([class*="dark:text-"])) { color: #f3f4f6; }
+  :where(.dark) .text-black:where(:not([class*="dark:text-"])) { color: #f3f4f6; }
+  :where(.dark) .text-\[\#000000\]:where(:not([class*="dark:text-"])) { color: #f3f4f6; }
+  :where(.dark) .text-gray-700:where(:not([class*="dark:text-"])) { color: #d1d5db; }
+  :where(.dark) .text-gray-600:where(:not([class*="dark:text-"])) { color: #d1d5db; }
+  :where(.dark) .text-gray-500:where(:not([class*="dark:text-"])) { color: #a7b0bf; }
+  :where(.dark) .text-gray-400:where(:not([class*="dark:text-"])) { color: #8a94a6; }
+  :where(.dark) .border-gray-100:where(:not([class*="dark:border-"])) { border-color: #2c3544; }
+  :where(.dark) .border-gray-200:where(:not([class*="dark:border-"])) { border-color: #2c3544; }
+  :where(.dark) .border-\[\#fcfaf8\]:where(:not([class*="dark:border-"])) { border-color: #2c3544; }
+  :where(.dark) .border-gray-300:where(:not([class*="dark:border-"])) { border-color: #3a4456; }
+  :where(.dark) .border-gray-900:where(:not([class*="dark:border-"])) { border-color: #a7b0bf; }
+  :where(.dark) .border-black:where(:not([class*="dark:border-"])) { border-color: #a7b0bf; }
+  :where(.dark) .hover\:bg-white:hover:where(:not([class*="dark:hover:bg-"])) { background-color: #202734; }
+  :where(.dark) .hover\:bg-gray-50:hover:where(:not([class*="dark:hover:bg-"])) { background-color: #202734; }
+  :where(.dark) .hover\:bg-gray-100:hover:where(:not([class*="dark:hover:bg-"])) { background-color: #202734; }
+  :where(.dark) .hover\:bg-gray-200:hover:where(:not([class*="dark:hover:bg-"])) { background-color: #2a3342; }
+  :where(.dark) .hover\:text-gray-900:hover:where(:not([class*="dark:hover:text-"])) { color: #f3f4f6; }
+  :where(.dark) .hover\:text-black:hover:where(:not([class*="dark:hover:text-"])) { color: #f3f4f6; }
+  :where(.dark) .hover\:text-gray-800:hover:where(:not([class*="dark:hover:text-"])) { color: #f3f4f6; }
+  :where(.dark) .hover\:text-gray-700:hover:where(:not([class*="dark:hover:text-"])) { color: #f3f4f6; }
+  :where(.dark) .from-white { --tw-gradient-from: #171c26; }
+  :where(.dark) .from-gray-50 { --tw-gradient-from: #171c26; }
+  :where(.dark) .via-white { --tw-gradient-via: #171c26; }
+  :where(.dark) .to-white { --tw-gradient-to: #171c26; }
+}
+
+.dark :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not(.bg-transparent) {
+  background-color: #171c26;
+  color: #f3f4f6;
+}
+
+.dark :is(input, textarea)::placeholder {
+  color: #8a94a6;
+}
+
+/* Rich text from the CMS often carries its own black colour */
+.dark .product-description,
+.dark .product-description :is(h1, h2, h3, h4, h5, h6, strong, b, p, li, span, blockquote) {
+  color: #d1d5db !important;
+}
+
+.dark .product-description :is(th, td, hr) {
+  border-color: #2c3544;
+}
+
+.dark .product-description :is(th, thead td, tbody tr:nth-child(even)) {
+  background: #202734;
+}
+
+/* Semi-transparent and gradient greys */
+@layer utilities {
+  :where(.dark) .bg-gray-100\/80 { background-color: color-mix(in srgb, #202734 80%, transparent); }
+  :where(.dark) .bg-gray-100\/90 { background-color: color-mix(in srgb, #202734 90%, transparent); }
+  :where(.dark) .bg-gray-200\/50 { background-color: color-mix(in srgb, #2a3342 50%, transparent); }
+  :where(.dark) .bg-gray-200\/60 { background-color: color-mix(in srgb, #2a3342 60%, transparent); }
+  :where(.dark) .bg-gray-50\/50 { background-color: color-mix(in srgb, #0f131a 50%, transparent); }
+  :where(.dark) .bg-gray-50\/60 { background-color: color-mix(in srgb, #0f131a 60%, transparent); }
+  :where(.dark) .bg-gray-50\/70 { background-color: color-mix(in srgb, #0f131a 70%, transparent); }
+  :where(.dark) .bg-white\/60 { background-color: color-mix(in srgb, #171c26 60%, transparent); }
+  :where(.dark) .bg-white\/70 { background-color: color-mix(in srgb, #171c26 70%, transparent); }
+  :where(.dark) .bg-white\/80 { background-color: color-mix(in srgb, #171c26 80%, transparent); }
+  :where(.dark) .bg-white\/90 { background-color: color-mix(in srgb, #171c26 90%, transparent); }
+  :where(.dark) .from-gray-100 { --tw-gradient-from: #202734; }
+  :where(.dark) .from-gray-50\/40 { --tw-gradient-from: color-mix(in srgb, #0f131a 40%, transparent); }
+  :where(.dark) .to-gray-100 { --tw-gradient-to: #202734; }
+  :where(.dark) .to-gray-50\/60 { --tw-gradient-to: color-mix(in srgb, #0f131a 60%, transparent); }
+  :where(.dark) .via-gray-200 { --tw-gradient-via: #2a3342; }
+  :where(.dark) .hover\:bg-gray-200\/70:hover { background-color: color-mix(in srgb, #2a3342 70%, transparent); }
+  :where(.dark) .hover\:bg-gray-50\/60:hover { background-color: color-mix(in srgb, #0f131a 60%, transparent); }
+  :where(.dark) .hover\:bg-white\/70:hover { background-color: color-mix(in srgb, #171c26 70%, transparent); }
+  :where(.dark) .hover\:bg-white\/90:hover { background-color: color-mix(in srgb, #171c26 90%, transparent); }
+}
+
+/* Brand-coloured text set through classes, and gradient-filled headings */
+html.dark :is(.text-primary, [class*="text-[var(--vendor-primary-color"]) {
+  color: color-mix(in srgb, var(--vendor-primary-color, #6366f1) 35%, white);
+}
+
+html.dark [style*="-webkit-text-fill-color: transparent"] {
+  -webkit-text-fill-color: #f3f4f6 !important;
+}

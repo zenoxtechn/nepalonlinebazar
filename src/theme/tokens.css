@@ -1,0 +1,243 @@
+/*
+ * Colour tokens. Components use these (bg-surface, text-primary), never raw colours.
+ * The shop's CMS colours arrive as --brand-* on <body> and replace the defaults.
+ */
+body {
+  --primary: var(--brand-primary, #4338ca);
+  --on-primary: var(--brand-on-primary, #ffffff);
+  --secondary: var(--brand-secondary, #0e7490);
+  --on-secondary: var(--brand-on-secondary, #ffffff);
+  --primary-ink: color-mix(in srgb, var(--primary) 65%, black);
+  --accent: #be185d;
+  --on-accent: #ffffff;
+  --canvas: #f3f4f7;
+  --surface: #ffffff;
+  --glass: rgb(255 255 255 / 0.6);
+  --glass-edge: rgb(255 255 255 / 0.75);
+  --ink: #111827;
+  --muted: #4b5563;
+  --line: #e2e5ea;
+  --smoke: rgb(120 134 160 / 0.28);
+  --shadow: 0 18px 40px -24px rgb(17 24 39 / 0.35);
+  background-color: var(--canvas);
+}
+
+html.dark body {
+  --primary: var(--brand-primary-dark, #a5b4fc);
+  --on-primary: #0f131a;
+  --secondary: var(--brand-secondary-dark, #67e8f9);
+  --on-secondary: #0f131a;
+  --primary-ink: var(--primary);
+  --accent: #f9a8d4;
+  --on-accent: #0f131a;
+  --canvas: #0f131a;
+  --surface: #171c26;
+  --glass: rgb(23 28 38 / 0.6);
+  --glass-edge: rgb(255 255 255 / 0.09);
+  --ink: #f3f4f6;
+  --muted: #a7b0bf;
+  --line: #2c3544;
+  --smoke: rgb(148 163 204 / 0.16);
+  --shadow: 0 18px 40px -20px rgb(0 0 0 / 0.7);
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-ink: var(--primary-ink);
+  --color-secondary: var(--secondary);
+  --color-on-secondary: var(--on-secondary);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --shadow-soft: var(--shadow);
+  --font-display: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+  --font-script: var(--font-caveat), cursive;
+}
+
+@layer components {
+  .glass {
+    background: var(--glass);
+    border: 1px solid var(--glass-edge);
+    box-shadow: var(--shadow);
+  }
+
+  .text-gradient {
+    background-image: linear-gradient(100deg, var(--primary-ink) 20%, var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* Drifting smoke: two soft gradient layers, moved with transform only */
+.smoke-layer {
+  position: absolute;
+  inset: -15%;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 34% at 22% 28%, var(--smoke), transparent 70%),
+    radial-gradient(34% 30% at 76% 62%, var(--smoke), transparent 70%),
+    radial-gradient(28% 26% at 68% 18%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 70%),
+    radial-gradient(30% 28% at 30% 80%, color-mix(in srgb, var(--secondary) 14%, transparent), transparent 70%);
+}
+
+.smoke-layer + .smoke-layer {
+  transform: scale(-1, 1);
+  opacity: 0.7;
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .smoke-layer {
+    animation: smoke-roll 22s ease-in-out infinite alternate;
+  }
+
+  .smoke-layer + .smoke-layer {
+    animation: smoke-roll-back 29s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes smoke-roll {
+  to {
+    transform: translate3d(6%, -4%, 0) scale(1.12) rotate(4deg);
+  }
+}
+
+@keyframes smoke-roll-back {
+  from {
+    transform: scale(-1, 1);
+  }
+  to {
+    transform: translate3d(-7%, 5%, 0) scale(-1.15, 1.15) rotate(-5deg);
+  }
+}
+
+/* Entrances done in CSS so server-rendered text never waits for JavaScript */
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .page-enter {
+    animation: fadeIn 0.25s ease-out both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0.001;
+    transform: translate3d(0, 0.6em, 0);
+  }
+}
+
+
+/* Fades the hero smoke out instead of ending in a hard edge */
+.fade-edges {
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent);
+  mask-image: radial-gradient(closest-side, #000 55%, transparent);
+}
+
+@theme {
+  --default-transition-timing-function: ease-in-out;
+}
+
+/* Footer: running strip of services. Stops for the pointer, keyboard focus and reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .ticker-track {
+    animation: ticker 40s linear infinite;
+  }
+
+  .ticker:hover .ticker-track,
+  .ticker:focus-within .ticker-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.wordmark {
+  font-size: min(7.8vw, 7.5rem);
+  color: var(--surface);
+  -webkit-text-stroke: 2px color-mix(in srgb, var(--primary-ink) 35%, var(--surface));
+  paint-order: stroke fill;
+}
+
+/* One button shape on every page: the pill used on Home */
+main :is(button, a):is([class~="bg-primary"], [class~="border-primary"])[class*="rounded"],
+main form button[type="submit"] {
+  border-radius: 9999px;
+}
+
+/* One heading face on every page */
+main :is(h1, h2) {
+  font-family: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+}
+
+/* Phones and tablets: finger-sized controls, and no zoom when a field is tapped */
+@media (max-width: 1023px) {
+  input:not([type="checkbox"], [type="radio"], [type="file"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  main input:not([type="checkbox"], [type="radio"], [type="file"]),
+  main select,
+  main a[class*="rounded"][class*="px-"] {
+    min-height: 44px;
+  }
+
+  main button {
+    min-height: 44px;
+  }
+
+  /* Icon-only buttons. A blanket min-width would let text buttons shrink and overlap */
+  main button:has(> svg:only-child) {
+    min-width: 44px;
+  }
+
+  main a[class*="rounded"][class*="px-"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Orders list on phones: one card per order instead of a sideways table */
+@media (max-width: 639px) {
+  .order-table,
+  .order-table tbody {
+    display: block;
+    min-width: 0;
+  }
+
+  .order-table thead,
+  .order-table td:has(input[type="checkbox"]) {
+    display: none;
+  }
+
+  .order-table tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .order-table td {
+    display: block;
+    padding: 0.5rem 1rem;
+  }
+
+  .order-table td[colspan] {
+    width: 100%;
+    padding-block: 0;
+  }
+}
