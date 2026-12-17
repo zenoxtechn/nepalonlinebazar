@@ -96,9 +96,9 @@ export function CartButton({ className, ...other }) {
         aria-label="Cart button"
         className={[
           "relative inline-flex items-center justify-center",
-          "size-11 rounded-full border border-line bg-surface/80 hover:-translate-y-0.5 hover:border-primary",
+          "lg:size-11 size-9 rounded-full border border-line bg-surface/80 hover:-translate-y-0.5 hover:border-primary",
           "transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]",
-                    "active:scale-95",
+          "active:scale-95",
           "outline-none",
           className,
         ]

@@ -76,7 +76,7 @@ export function MainLayout({
           {/* Mobile menu button */}
           <MenuButton
             onClick={onOpen}
-            className="mr-2 -ml-1 lg:hidden"
+            className="mr-2 -ml-4 lg:hidden"
           />
 
           {/* Mobile nav drawer */}
@@ -88,7 +88,7 @@ export function MainLayout({
           />
 
           {/* Logo */}
-          <Logo className="h-[45px] w-[120px] lg:h-24 lg:w-36" />
+          <Logo className="h-[45px] w-[80px] lg:h-24 lg:w-36" />
 
           {/* <Link href={paths.home} className="ml-3 hidden whitespace-nowrap leading-tight 2xl:block">
             <span className="block font-display text-lg font-extrabold tracking-tight text-ink">

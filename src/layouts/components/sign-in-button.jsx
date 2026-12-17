@@ -44,7 +44,7 @@ export function SignInButton({ className, ...other }) {
   return (
     <RouterLink
       href={paths.auth.signIn}
-      className={`inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full bg-gradient-to-r max-sm:!px-3.5 from-primary to-[color-mix(in_srgb,var(--primary)_55%,var(--accent))] px-5 text-sm font-semibold text-on-primary shadow-soft hover:-translate-y-0.5 hover:brightness-110 ${className ?? ""}`}
+      className={`inline-flex lg:min-h-11 min-h-8 items-center justify-center whitespace-nowrap rounded-full bg-gradient-to-r max-sm:!px-3 from-primary to-[color-mix(in_srgb,var(--primary)_55%,var(--accent))] px-5 lg:text-sm text-[12px] font-semibold text-on-primary shadow-soft hover:-translate-y-0.5 hover:brightness-110 ${className ?? ""}`}
       {...other}
     >
       Sign in

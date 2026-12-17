@@ -407,7 +407,7 @@ export function ProductSearchbar({ className = "" }) {
         // Keeps focus where it is, so this click only toggles
         onMouseDown={(event) => event.preventDefault()}
         onClick={() => (open ? close() : setOpen(true))}
-        className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line bg-surface/80 text-ink hover:-translate-y-0.5 hover:border-primary"
+        className="flex lg:size-11 size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line bg-surface/80 text-ink hover:-translate-y-0.5 hover:border-primary"
       >
         <Iconify icon="eva:search-fill" width={22} />
       </button>

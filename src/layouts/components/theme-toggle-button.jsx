@@ -31,7 +31,7 @@ export function ThemeToggleButton() {
       onClick={toggle}
       aria-label="Switch between light and dark mode"
       title="Switch between light and dark mode"
-      className="flex shrink-0 cursor-pointer items-center justify-center text-ink size-11 rounded-full border border-line bg-surface/80 hover:-translate-y-0.5 hover:border-primary"
+      className="flex shrink-0 cursor-pointer items-center justify-center text-ink lg:size-11 size-9 rounded-full border border-line bg-surface/80 hover:-translate-y-0.5 hover:border-primary"
     >
       {/* The icon follows the page's class, so it is right from the first paint */}
       <span className="flex dark:hidden">
