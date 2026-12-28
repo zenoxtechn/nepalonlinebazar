@@ -12,10 +12,7 @@ export const CONFIG = {
   // "demo" shows sample content (src/demo). Anything else uses only the live API.
   isDemo: process.env.NEXT_PUBLIC_DATA_SOURCE === "demo",
 
-  whatsappNumber:
-    process.env.NEXT_PUBLIC_DATA_SOURCE === "demo"
-      ? "+9779800000000"
-      : process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "+9779802316667",
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "+9779851131204",
 
   serverUrl:
     process.env.NEXT_PUBLIC_SERVER_URL ??

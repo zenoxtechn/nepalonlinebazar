@@ -29,6 +29,8 @@ export const paths = {
 
   category: "/category",
 
+  onSale: "/on-sale",
+
   // AUTH
   auth: {
     signIn: `${ROOTS.AUTH}/sign-in`,

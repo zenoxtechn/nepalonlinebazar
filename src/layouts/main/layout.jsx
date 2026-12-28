@@ -88,7 +88,7 @@ export function MainLayout({
           />
 
           {/* Logo */}
-          <Logo className="h-[45px] w-[80px] lg:h-24 lg:w-36" />
+          <Logo className="max-lg:h-11! w-28 rounded-xl border border-white bg-linear-to-br from-[#d6e4ff] via-white/80 to-[#ffe3d1] px-1.5 py-0.5 ring-1 ring-[#0b3d86]/15 backdrop-blur-md shadow-[inset_0_2px_1px_white,inset_0_-8px_16px_-10px_rgb(11_61_134/0.25),0_8px_20px_-10px_rgb(11_61_134/0.45)] transition hover:-translate-y-0.5 sm:w-44 lg:h-16 lg:w-44 lg:rounded-2xl lg:px-3 lg:py-1 xl:w-60 dark:border-white/60 dark:from-white/95 dark:via-white/90 dark:to-white/80" />
 
           {/* <Link href={paths.home} className="ml-3 hidden whitespace-nowrap leading-tight 2xl:block">
             <span className="block font-display text-lg font-extrabold tracking-tight text-ink">
@@ -141,6 +141,8 @@ export function MainLayout({
 
     return (
       <HeaderSection
+        // Solid surface, so the logo sits on the same white it was designed for
+        className="bg-surface border-b-line!"
         layoutQuery={layoutQuery}
         {...slotProps?.header}
         slots={{ ...headerSlots, ...slotProps?.header?.slots }}

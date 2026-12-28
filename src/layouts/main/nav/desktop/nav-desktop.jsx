@@ -93,7 +93,7 @@ export function NavDesktop({
 
       {/* gap: 5 (5×8=40px), height: 1 (100%), flex-row, items-center */}
       <div className="flex items-center gap-1">
-      <NavUl className="!flex !flex-row h-full items-center gap-4">
+      <NavUl className="!flex !flex-row h-full items-center gap-0 xl:gap-4">
         {mainNavData.map((list) => (
           <NavList key={list.title} data={list} />
         ))}

@@ -21,6 +21,11 @@ export const mainNavData = [
     icon: <Iconify width={22} icon="solar:tag-price-bold-duotone" />,
   },
   {
+    title: "On Sale",
+    path: paths.onSale,
+    icon: <Iconify width={22} icon="solar:tag-price-bold-duotone" />,
+  },
+  {
     title: "Brands",
     path: paths.brand,
     icon: <Iconify width={22} icon="solar:home-2-bold-duotone" />,

@@ -1,34 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { m } from "framer-motion";
+import { ArrowRight, X } from "lucide-react";
+import { Dialog, DialogPanel } from "@headlessui/react";
+
+import { Button } from "@/components/ui";
+import { SPRING } from "@/components/motion/tokens";
 
 // ----------------------------------------------------------------------
 
-function CloseIcon({ className = "" }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2.5}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <path d="M18 6 6 18" />
-      <path d="M6 6l12 12" />
-    </svg>
-  );
-}
-
-// ----------------------------------------------------------------------
-
-export function HomePromoModal({
-  open,
-  onClose,
-  popupDialogData,
-}) {
+export function HomePromoModal({ open, onClose, popupDialogData }) {
   const popups = Array.isArray(popupDialogData)
     ? popupDialogData.filter((popup) => popup?.is_active == 1)
     : [];
@@ -37,8 +19,11 @@ export function HomePromoModal({
 
   const currentPopup = popups[currentIndex];
 
-  const isOpen = open && !!currentPopup;
+  if (!open || !currentPopup) return null;
 
+  const title = currentPopup.title || "Promotion";
+
+  // Closing shows the next popup, then closes after the last one
   const goToNext = () => {
     if (currentIndex < popups.length - 1) {
       setCurrentIndex((prevIndex) => prevIndex + 1);
@@ -48,106 +33,55 @@ export function HomePromoModal({
     }
   };
 
-  useEffect(() => {
-    if (!isOpen) return undefined;
-
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") goToNext();
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, currentIndex]);
-
-  if (!isOpen) return null;
-
   return (
-    <div
-      className="fixed inset-0 z-[1300] flex items-center justify-center bg-black/60 backdrop-blur-sm px-4"
-      onClick={goToNext}
-    >
-      <div
-        className="relative w-full max-w-lg overflow-hidden rounded-3xl bg-surface shadow-2xl"
-        onClick={(event) => event.stopPropagation()}
-      >
-        <button
-          type="button"
-          onClick={goToNext}
-          aria-label="Close"
-          className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-surface/90 text-muted shadow-md transition hover:bg-surface hover:text-ink"
+    <Dialog open onClose={goToNext} aria-label={title} className="relative z-[1300]">
+      <div className="fixed inset-0 bg-black/50 backdrop-blur-sm" aria-hidden="true" />
+
+      <div className="fixed inset-0 flex items-center justify-center p-4">
+        <DialogPanel
+          as={m.div}
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={SPRING}
+          // Width also follows the screen height, so the button stays in view on short screens
+          className="max-h-full w-full max-w-[min(32rem,calc(100dvh-11rem))] overflow-y-auto rounded-3xl border border-line bg-surface p-4 text-ink shadow-soft md:p-5"
         >
-          <CloseIcon className="h-5 w-5" />
-        </button>
+          <div className="mb-3 flex items-center justify-between gap-4">
+            <p className="font-script text-2xl text-accent">
+              Special offer
+              {popups.length > 1 && (
+                <span className="ml-2 font-sans text-xs font-semibold text-muted">
+                  {currentIndex + 1}/{popups.length}
+                </span>
+              )}
+            </p>
 
-        {popups.length > 1 && (
-          <div className="absolute left-3 top-3 z-10 rounded-full bg-surface/90 px-2.5 py-1 text-xs font-medium text-muted shadow-md">
-            {currentIndex + 1}/{popups.length}
-          </div>
-        )}
-
-        <div className="relative aspect-square w-full">
-          <img
-            src={currentPopup?.image || "/assets/placeholder.png"}
-            alt={currentPopup?.title || "Promotion"}
-            title={currentPopup?.title || "Promotion"}
-            sizes="(max-width: 640px) 100vw, 512px"
-            className="h-full w-full object-cover"
-          />
-
-        {currentPopup?.link && (
-          <div className="absolute inset-x-0 bottom-0 flex justify-center bg-gradient-to-t from-black/50 via-black/20 to-transparent px-5 pb-5 pt-16 sm:pb-6">
-            <a
-              href={currentPopup.link}
-              onClick={onClose}
-              className="group flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-secondary px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.15em] text-white shadow-lg shadow-[#B98A5E]/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#B98A5E]/40 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/50 active:translate-y-0"
+            <button
+              type="button"
+              onClick={goToNext}
+              aria-label="Close"
+              className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-canvas"
             >
-              {currentPopup?.button_text || "Learn More"}
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2.5}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1"
-              >
-                <path d="M5 12h14" />
-                <path d="m13 6 6 6-6 6" />
-              </svg>
-            </a>
+              <X size={20} />
+            </button>
           </div>
-        )}
-        </div>
 
-        {/* {(currentPopup?.title || currentPopup?.description || currentPopup?.link) && (
-          <div className="flex flex-col gap-3 p-6 text-center">
-            {currentPopup?.title && (
-              <h3 className="text-xl font-semibold text-gray-900">
-                {currentPopup.title}
-              </h3>
-            )}
-
-            {currentPopup?.description && (
-              <div
-                className="text-sm leading-relaxed text-gray-600 [&_p]:m-0"
-                dangerouslySetInnerHTML={{ __html: currentPopup.description }}
-              />
-            )}
-
-            {currentPopup?.link && (
-              <a
-                href={currentPopup.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-1 inline-flex items-center justify-center self-center rounded-full bg-gray-900 px-6 py-2.5 text-sm font-medium text-white transition hover:bg-gray-700"
-              >
-                Learn More
-              </a>
-            )}
+          <div className="aspect-square w-full overflow-hidden rounded-2xl bg-canvas">
+            <img
+              src={currentPopup.image || "/assets/placeholder.png"}
+              alt={title}
+              className="h-full w-full object-cover"
+            />
           </div>
-        )} */}
+
+          {currentPopup.link && (
+            <Button href={currentPopup.link} onClick={onClose} size="lg" className="mt-4 w-full">
+              {currentPopup.button_text || "Learn More"}
+              <ArrowRight size={18} aria-hidden="true" />
+            </Button>
+          )}
+        </DialogPanel>
       </div>
-    </div>
+    </Dialog>
   );
 }

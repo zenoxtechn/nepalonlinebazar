@@ -3,10 +3,11 @@
 
 import {
   demoStats,
+  demoPopups,
 } from "./content";
 
 const ROUTES = {
-  "GET popup-notifications": () => [],
+  "GET popup-notifications": () => demoPopups,
   "GET demo/stats": () => demoStats,
   "POST inquiry-submit": () => null,
   "POST contact-submit": () => null,

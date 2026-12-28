@@ -19,3 +19,7 @@ export const demoStats = [
   { label: "Sample: years online", value: 8, suffix: "" },
   { label: "Sample: product categories", value: 25, suffix: "" },
 ];
+
+export const demoPopups = [
+  { id: 1, title: "Sample offer", image: "/demo/popup.svg", link: "/category", button_text: "Shop now", is_active: 1 },
+];
