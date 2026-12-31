@@ -305,8 +305,8 @@ export function ProductDetailsSummary({
                   setSelectedVariant(variant);
                 }}
                 className={`w-12 h-12 rounded-full object-cover cursor-pointer shadow-[0_4px_15px_rgba(0,0,0,0.1)] transition-all ${isActive
-                    ? "ring-2 ring-offset-2 ring-primary scale-110"
-                    : "hover:ring-2 hover:ring-secondary opacity-70 hover:opacity-100"
+                  ? "ring-2 ring-offset-2 ring-primary scale-110"
+                  : "hover:ring-2 hover:ring-secondary opacity-70 hover:opacity-100"
                   }`}
               />
             );

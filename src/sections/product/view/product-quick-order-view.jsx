@@ -20,6 +20,10 @@ import { ProductDetailsReview } from "../product-details-review";
 import { ProductDetailsSummary } from "../product-details-summary";
 import { ProductDetailsCarousel } from "../product-details-carousel";
 import { ProductDetailsDescription } from "../product-details-description";
+import {
+  getSpecificationGroups,
+  ProductDetailsSpecifications,
+} from "../product-details-specifications";
 import { ProductDetailsRelatedProducts } from "../product-details-related-products";
 import { ProductQuickOrderForm } from "../product-quick-order-form";
 
@@ -47,7 +51,10 @@ export function ProductQuickOrderView({ product, relatedProducts }) {
     gallery_images,
     variants,
     slug,
+    specifications,
   } = product || {};
+
+  const specificationGroups = getSpecificationGroups(specifications);
 
   useEffect(() => {
     if (isLogin) {
@@ -115,6 +122,9 @@ export function ProductQuickOrderView({ product, relatedProducts }) {
         value: "description",
         label: "Description",
       },
+      ...(specificationGroups.length > 0
+        ? [{ value: "specifications", label: "Specifications" }]
+        : []),
       {
         value: "reviews",
         label: "Reviews",
@@ -156,6 +166,10 @@ export function ProductQuickOrderView({ product, relatedProducts }) {
             <ProductDetailsDescription
               description={description}
             />
+          )}
+
+          {tabs.value === "specifications" && (
+            <ProductDetailsSpecifications groups={specificationGroups} />
           )}
 
           {tabs.value === "reviews" && (

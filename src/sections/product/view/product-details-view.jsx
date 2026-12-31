@@ -22,6 +22,10 @@ import { ProductDetailsReview } from "../product-details-review";
 import { ProductDetailsSummary } from "../product-details-summary";
 import { ProductDetailsCarousel } from "../product-details-carousel";
 import { ProductDetailsDescription } from "../product-details-description";
+import {
+  getSpecificationGroups,
+  ProductDetailsSpecifications,
+} from "../product-details-specifications";
 import { ProductDetailsRelatedProducts } from "../product-details-related-products";
 
 import { ChatView } from "@/sections/chat/view";
@@ -53,7 +57,10 @@ export function ProductDetailsView({ product, relatedProducts }) {
     descriptions,
     product_galleries,
     variants,
+    specifications,
   } = product || {};
+
+  const specificationGroups = getSpecificationGroups(specifications);
 
   // Filter active descriptions and set default tab
   const activeDescriptions =
@@ -178,6 +185,16 @@ export function ProductDetailsView({ product, relatedProducts }) {
               Description
             </TabButton>
 
+            {specificationGroups.length > 0 && (
+              <TabButton
+                active={tabs.value === "specifications"}
+                onClick={() => tabs.onChange(null, "specifications")}
+                primaryColor={primaryColor}
+              >
+                Specifications
+              </TabButton>
+            )}
+
             {/* Dynamic Active Descriptions tabs */}
             {activeDescriptions.map((desc) => (
               <TabButton
@@ -204,6 +221,10 @@ export function ProductDetailsView({ product, relatedProducts }) {
           {/* Main Tab Panels */}
           {tabs.value === "description" && (
             <ProductDetailsDescription description={description} />
+          )}
+
+          {tabs.value === "specifications" && (
+            <ProductDetailsSpecifications groups={specificationGroups} />
           )}
 
           {activeDescriptions.map(
